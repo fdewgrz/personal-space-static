@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人动态空间 Lite</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1 class="brand">个人动态空间 Lite</h1>
+          <p class="subtitle">不用后端，也能快速上线分享一个轻量版个人动态网站。</p>
+        </div>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar card">
+          <section class="panel">
+            <p class="eyebrow">当前状态</p>
+            <h2 id="currentUsername">未登录</h2>
+            <p class="muted" id="currentHint">注册后即可发布文字和图片动态，数据保存在当前浏览器。</p>
+          </section>
+
+          <section class="panel">
+            <p class="eyebrow">快速说明</p>
+            <ul class="feature-list">
+              <li>纯静态网页，无需服务器</li>
+              <li>支持注册、登录、退出</li>
+              <li>支持发文字和图片动态</li>
+              <li>数据保存在浏览器 localStorage</li>
+            </ul>
+          </section>
+        </aside>
+
+        <section class="main-content">
+          <section class="card auth-card" id="authCard">
+            <div class="auth-tabs">
+              <button class="tab-button active" id="showLoginBtn" type="button">登录</button>
+              <button class="tab-button" id="showRegisterBtn" type="button">注册</button>
+            </div>
+
+            <div class="notice hidden" id="authNotice"></div>
+
+            <form id="loginForm" class="auth-form">
+              <div class="field">
+                <label for="loginUsername">用户名</label>
+                <input id="loginUsername" type="text" placeholder="请输入用户名" required />
+              </div>
+              <div class="field">
+                <label for="loginPassword">密码</label>
+                <input id="loginPassword" type="password" placeholder="请输入密码" required />
+              </div>
+              <button class="button primary wide" type="submit">登录</button>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden">
+              <div class="field">
+                <label for="registerUsername">用户名</label>
+                <input id="registerUsername" type="text" placeholder="3-20位用户名" required />
+              </div>
+              <div class="field">
+                <label for="registerPassword">密码</label>
+                <input id="registerPassword" type="password" placeholder="至少6位密码" required />
+              </div>
+              <button class="button primary wide" type="submit">注册并登录</button>
+            </form>
+          </section>
+
+          <section class="card composer" id="composerCard">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">发布动态</p>
+                <h2>分享今天的内容</h2>
+              </div>
+              <span class="badge">Lite 本地版</span>
+            </div>
+
+            <div class="notice hidden" id="postNotice"></div>
+
+            <form id="postForm" class="post-form">
+              <div class="field">
+                <label for="postContent">动态内容</label>
+                <textarea
+                  id="postContent"
+                  rows="5"
+                  maxlength="1000"
+                  placeholder="写点什么吧，比如今天的心情、照片、碎碎念..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="postImage">上传图片</label>
+                <input id="postImage" type="file" accept="image/*" />
+              </div>
+
+              <div class="form-footer">
+                <p class="muted">图片将转为本地浏览器数据保存，不会上传到服务器。</p>
+                <button class="button primary" type="submit">发布动态</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="feed">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">动态列表</p>
+                <h2>最新发布</h2>
+              </div>
+              <button class="button ghost" id="clearPostsBtn" type="button">清空我的演示数据</button>
+            </div>
+
+            <div id="postsContainer" class="posts"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
